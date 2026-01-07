@@ -20,8 +20,13 @@ else
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseAntiforgery();
 
-app.MapStaticAssets();
-app.MapRazorComponents<App>()
+var groupBuilder = app.MapGroup("/blazor");
+
+groupBuilder
+    .MapStaticAssets();
+
+groupBuilder
+    .MapRazorComponents<App>()
     .AddInteractiveWebAssemblyRenderMode()
     .AddAdditionalAssemblies(typeof(BlazorBasePath.Client._Imports).Assembly);
 
